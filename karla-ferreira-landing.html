@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dra. Karla Ferreira — Divórcio Extrajudicial em Pelotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #4a0d15;
+      --gold: #E5B80B;
+      --gold-light: #F0D472;
+      --cream: #F5F0E8;
+      --warm-white: #FAF8F4;
+      --mid: #8A8070;
+      --dark-mid: #3A3328;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 184, 11, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      padding-top: 72px;
+      /* nav height */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* video block — full width widescreen */
+    .hero-video-wrap {
+      width: 100%;
+      position: relative;
+      background: #000;
+    }
+
+    .hero-video-wrap iframe,
+    .hero-video-wrap video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+    }
+
+    /* placeholder shown when no real video yet */
+    .video-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #2b070a 0%, #5e111a 60%, #701421 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,
+          transparent,
+          transparent 39px,
+          rgba(229, 184, 11, 0.04) 39px,
+          rgba(229, 184, 11, 0.04) 40px),
+        repeating-linear-gradient(90deg,
+          transparent,
+          transparent 39px,
+          rgba(229, 184, 11, 0.04) 39px,
+          rgba(229, 184, 11, 0.04) 40px);
+    }
+
+    .video-play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .video-placeholder:hover .video-play-btn {
+      background: rgba(229, 184, 11, 0.15);
+      transform: scale(1.08);
+    }
+
+    .video-play-btn::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid var(--gold);
+      margin-left: 4px;
+    }
+
+    .video-placeholder-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.4);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* bottom content strip */
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 5rem 3.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(245, 240, 232, 0.6);
+      max-width: 560px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(229, 184, 11, 0.35);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--navy);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(245, 240, 232, 0.45);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: color 0.2s;
+      width: fit-content;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold);
+    }
+
+    /* stat pills on the right side of hero-content */
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .hero-stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 184, 11, 0.2);
+      padding: 0.9rem 1.4rem;
+      text-align: center;
+      min-width: 130px;
+    }
+
+    .hero-stat-pill .num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-stat-pill .label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.6);
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 0.25rem;
+    }
+
+    /* gold accent line below hero */
+    .hero-gold-line {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      width: 100%;
+    }
+
+    /* ── PHOTO PLACEHOLDER ── */
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #5e111a 0%, #4a0d15 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 65%;
+      height: 85%;
+      background: rgba(229, 184, 11, 0.05);
+      border-radius: 50% 50% 0 0;
+    }
+
+    .photo-placeholder-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 184, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      font-size: 2rem;
+      opacity: 0.4;
+    }
+
+    .photo-placeholder-lbl {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(229, 184, 11, 0.35);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+      gap: 3rem;
+    }
+
+    .ticker-item {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .ticker-dot {
+      color: var(--navy);
+      opacity: 0.4;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── HOOKS SECTION ── */
+    .hooks {
+      padding: 7rem 5rem;
+      background: var(--warm-white);
+      position: relative;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hooks h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      max-width: 520px;
+      margin-bottom: 4rem;
+    }
+
+    .hooks h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid rgba(74, 13, 21, 0.1);
+    }
+
+    .hook-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(74, 13, 21, 0.1);
+      border-bottom: 1px solid rgba(74, 13, 21, 0.1);
+      position: relative;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .hook-card:hover {
+      background: var(--navy);
+    }
+
+    .hook-card:hover .hook-q {
+      color: var(--cream);
+    }
+
+    .hook-card:hover .hook-label {
+      color: var(--gold);
+    }
+
+    .hook-card:hover .hook-num {
+      color: rgba(245, 240, 232, 0.15);
+    }
+
+    .hook-card:hover .hook-arrow {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    .hook-card:nth-child(3n) {
+      border-right: none;
+    }
+
+    .hook-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(74, 13, 21, 0.07);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .hook-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .hook-q {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--navy);
+      transition: color 0.3s;
+    }
+
+    .hook-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.2rem;
+      color: var(--gold);
+      opacity: 0.3;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    /* ── DIFERENCIAL ── */
+    .diferencial {
+      background: var(--navy);
+      padding: 7rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diferencial::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 184, 11, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .diferencial .section-eyebrow {
+      margin-bottom: 1.2rem;
+    }
+
+    .diferencial h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .diferencial h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .diferencial p {
+      color: rgba(245, 240, 232, 0.6);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(229, 184, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .pillar-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-text span {
+      font-size: 0.85rem;
+      color: rgba(245, 240, 232, 0.5);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── FOTO RIGHT ── */
+    .diferencial-img {
+      position: relative;
+    }
+
+    .diferencial-img img {
+      width: 100%;
+      display: block;
+      filter: grayscale(20%);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+    }
+
+    .img-frame {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      bottom: -12px;
+      left: -12px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .diferencial-img img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .img-tag {
+      position: absolute;
+      bottom: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      z-index: 2;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ── PROCESSO ── */
+    .processo {
+      padding: 7rem 5rem;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .processo-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .processo h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .processo h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .processo-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(229, 184, 11, 0.2));
+    }
+
+    .step {
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      background: var(--cream);
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    .step-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── FAQ ── */
+    .faq {
+      padding: 7rem 5rem;
+      background: var(--warm-white);
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .faq-left {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .faq h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .faq-desc {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(74, 13, 21, 0.1);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+
+    .faq-q:hover {
+      color: var(--gold);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(74, 13, 21, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: all 0.3s;
+      color: var(--gold);
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--mid);
+      font-weight: 300;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1.5rem;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: var(--navy);
+      padding: 8rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(229, 184, 11, 0.08) 0%, transparent 65%);
+    }
+
+    .cta-section .section-eyebrow {
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .cta-section h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cta-section p {
+      color: rgba(245, 240, 232, 0.55);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 1.1rem 2.2rem;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-primary-lg:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(229, 184, 11, 0.4);
+    }
+
+    .btn-outline-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(245, 240, 232, 0.25);
+      color: rgba(245, 240, 232, 0.7);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 1.1rem 2.2rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .btn-outline-lg:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--cream);
+      padding: 2.5rem 5rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(74, 13, 21, 0.08);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .trust-icon {
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+
+    .trust-text {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--dark-mid);
+    }
+
+    .trust-text strong {
+      display: block;
+      font-weight: 500;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(229, 184, 11, 0.15);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(245, 240, 232, 0.3);
+    }
+
+    /* ── FORM MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 13, 21, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--warm-white);
+      width: 100%;
+      max-width: 480px;
+      padding: 3rem;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.35s;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--mid);
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--navy);
+    }
+
+    .modal-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal h3 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .modal-sub {
+      font-size: 0.85rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(74, 13, 21, 0.18);
+      background: var(--warm-white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: all 0.25s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .form-disclaimer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--mid);
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .fade-up:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+
+    .fade-up:nth-child(4) {
+      transition-delay: 0.3s;
+    }
+
+    .fade-up:nth-child(5) {
+      transition-delay: 0.4s;
+    }
+
+    .fade-up:nth-child(6) {
+      transition-delay: 0.5s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero {}
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem 2.5rem;
+        gap: 1.5rem;
+      }
+
+      .hero-stats {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+
+      .hero-stat-pill {
+        min-width: 100px;
+      }
+
+      .hooks {
+        padding: 4rem 2rem;
+      }
+
+      .hooks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hook-card {
+        border-right: none;
+      }
+
+      .diferencial {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+        gap: 3rem;
+      }
+
+      .processo {
+        padding: 4rem 2rem;
+      }
+
+      .processo-header {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps::before {
+        display: none;
+      }
+
+      .faq {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+        gap: 2rem;
+      }
+
+      .faq-left {
+        position: static;
+      }
+
+      .cta-section {
+        padding: 5rem 2rem;
+      }
+
+      .trust-bar {
+        padding: 2rem;
+        gap: 2rem;
+      }
+
+      footer {
+        padding: 1.5rem 2rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .modal {
+        padding: 2rem;
+        margin: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Dra. Karla <span>Ferreira</span></a>
+    <a href="#" class="nav-cta" onclick="openModal(); return false;">Diagnóstico Gratuito</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- VÍDEO WIDESCREEN -->
+    <div class="hero-video-wrap">
+      <!--
+      INSTRUÇÃO: Substitua o bloco .video-placeholder abaixo por um dos exemplos:
+      
+      YouTube:
+      <iframe src="https://www.youtube.com/embed/SEU_VIDEO_ID?autoplay=1&mute=1&controls=1&rel=0" allowfullscreen></iframe>
+      
+      Arquivo local / CDN:
+      <video src="URL_DO_VIDEO.mp4" controls playsinline poster="thumb.jpg"></video>
+    -->
+      <div class="video-placeholder" onclick="this.style.opacity='0.6'">
+        <div class="video-play-btn"></div>
+        <span class="video-placeholder-label">Insira o vídeo da Dra. Karla aqui</span>
+      </div>
+    </div>
+
+    <!-- TEXTO + CTAs + STATS -->
+    <div class="hero-content">
+      <div>
+        <span class="hero-badge">Pelotas/RS — Direito de Família</span>
+        <h1>
+          Sua vida parou porque você ainda não assinou
+          <em>seu divórcio?</em>
+        </h1>
+        <p class="hero-sub">
+          Divórcio extrajudicial com proteção patrimonial estratégica.
+          Resolva em pouco tempo o que a Justiça levaria anos para analisar —
+          com sigilo total e sem confrontos.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#" class="btn-primary" onclick="openModal(); return false;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Quero meu diagnóstico gratuito
+          </a>
+          <a href="#processo" class="btn-ghost">Ver como funciona →</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-pill">
+          <span class="num">pouco tempo</span>
+          <span class="label">para seu divórcio</span>
+        </div>
+        <div class="hero-stat-pill">
+          <span class="num"></span>
+          <span class="label">sigilo garantido</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-gold-line"></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span class="ticker-item">Divórcio ágil</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Sigilo Total no Cartório</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Proteção Patrimonial Estratégica</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Atuação estratégica e personalizada em Pelotas/RS</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Sigilo Total no Cartório</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Proteção Patrimonial Estratégica</span>
+      <span class="ticker-dot">◆</span>
+      <span class="ticker-item">Atuação estratégica e personalizada em Pelotas/RS</span>
+      <span class="ticker-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- HOOKS -->
+  <section class="hooks">
+    <div class="section-eyebrow">Identificação</div>
+    <h2>Você reconhece algum destes <em>sentimentos?</em></h2>
+    <div class="hooks-grid">
+      <div class="hook-card fade-up">
+        <div class="hook-num">01</div>
+        <div class="hook-label">Patrimônio</div>
+        <p class="hook-q">"Medo de ser passada para trás na partilha do que você construiu?"</p>
+        <span class="hook-arrow">→</span>
+      </div>
+      <div class="hook-card fade-up">
+        <div class="hook-num">02</div>
+        <div class="hook-label">Imóvel</div>
+        <p class="hook-q">"Casa financiada? Saiba como se separar sem herdar as dívidas do ex."</p>
+        <span class="hook-arrow">→</span>
+      </div>
+      <div class="hook-card fade-up">
+        <div class="hook-num">03</div>
+        <div class="hook-label">Vida Travada</div>
+        <p class="hook-q">"Sente que sua vida parou no tempo porque ainda não assinou o divórcio?"</p>
+        <span class="hook-arrow">→</span>
+      </div>
+      <div class="hook-card fade-up">
+        <div class="hook-num">04</div>
+        <div class="hook-label">Privacidade</div>
+        <p class="hook-q">"Medo de ter seus segredos financeiros expostos em um processo público?"</p>
+        <span class="hook-arrow">→</span>
+      </div>
+      <div class="hook-card fade-up">
+        <div class="hook-num">05</div>
+        <div class="hook-label">Imagem Social</div>
+        <p class="hook-q">"Pavor que seu divórcio vire a fofoca da vez aqui em Pelotas?"</p>
+        <span class="hook-arrow">→</span>
+      </div>
+      <div class="hook-card fade-up">
+        <div class="hook-num">06</div>
+        <div class="hook-label">Tempo</div>
+        <p class="hook-q">"Livre na semana que vem ou presa na justiça por 3 anos? A escolha é sua."</p>
+        <span class="hook-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL -->
+  <section class="diferencial">
+    <div>
+      <div class="section-eyebrow">Por que a Dra. Karla</div>
+      <h2>Atendimento jurídico personalizado. <em>Não um escritório de volume.</em></h2>
+      <p>
+        Em grandes bancas, você é mais um número numa planilha fria.
+        Aqui, sua história é tratada com prioridade absoluta — do diagnóstico
+        estratégico até a escritura assinada no tabelionato.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">⚡</div>
+          <div class="pillar-text">
+            <strong>Liberdade Técnica agilizada!</strong>
+            <span>O cartório não é fila — é um guichê expresso. Enquanto a Justiça conta em anos, aqui contamos em
+              dias.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔒</div>
+          <div class="pillar-text">
+            <strong>Cofre Documental</strong>
+            <span>O tabelionato é o cofre onde sua história fica protegida em sigilo absoluto.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏛</div>
+          <div class="pillar-text">
+            <strong>Estratégia Patrimonial de Elite</strong>
+            <span>Bens, FGTS, imóvel financiado, investimentos — nenhum ativo invisível é deixado para trás. Você não
+              sai com menos do que lhe é de direito.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="diferencial-img">
+      <div class="img-frame"></div>
+      <!--
+      INSTRUÇÃO: Substitua o bloco .photo-placeholder pela tag <img> com a foto real:
+      <img src="URL_DA_FOTO.jpg" alt="Dra. Karla Ferreira" style="width:100%;display:block;object-fit:cover;aspect-ratio:3/4;filter:grayscale(15%)" />
+    -->
+      <img src="foto1.jpg" alt="Dra. Karla Ferreira" style="width:100%;display:block;object-fit:cover;aspect-ratio:3/4;filter:grayscale(15%)" />
+      <div class="img-tag">Advogada Especialista · OAB/RS</div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="processo" id="processo">
+    <div class="processo-header">
+      <div>
+        <div class="section-eyebrow">Como funciona</div>
+        <h2>Do diagnóstico à <em>liberdade</em> em 4 passos</h2>
+      </div>
+      <p class="processo-desc">
+        Sem burocracia. Sem filas. Sem encontros desconfortáveis.
+        Um processo técnico e humanizado, desenhado para proteger
+        seu patrimônio e sua paz mental ao mesmo tempo.
+      </p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <div class="step-tag">Gratuito</div>
+        <h3>Diagnóstico Estratégico</h3>
+        <p>Mapeamos seu patrimônio, seus direitos e os riscos antes de qualquer conversa com o ex. Você entra preparada.
+        </p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <div class="step-tag">100% Digital</div>
+        <h3>Elaboração do Acordo</h3>
+        <p>Montamos o acordo técnico com partilha justa, cláusulas de proteção e linguagem clara — sem juridiquês.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <div class="step-tag">Assinatura Remota</div>
+        <h3>Assinatura em cartório</h3>
+        <p>Para que você tenha segurança jurídica.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">4</div>
+        <div class="step-tag">De maneira ágil</div>
+        <h3>Obtenção da escritura do divórcio</h3>
+        <p>A escritura pública tem força de sentença judicial. Mesma segurança do juiz — sem a demora de anos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="faq-left">
+      <div class="section-eyebrow">Dúvidas frequentes</div>
+      <h2>As perguntas que mais <em>travam</em> a decisão</h2>
+      <p class="faq-desc">
+        Estas são as dúvidas reais de quem está planejando a separação.
+        A ignorância técnica é o maior inimigo do seu patrimônio.
+      </p>
+      <a href="#" class="btn-primary" onclick="openModal(); return false;" style="margin-top:0.5rem;">
+        <svg style="width:16px;height:16px;fill:var(--navy)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Tirar dúvida agora
+      </a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Se eu sair de casa, perco meu direito ao imóvel?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">O direito à meação é técnico e não depende de onde você dorme. Abandonar o lar sem estratégia
+          jurídica pode criar complicações processuais, mas nunca elimina automaticamente seu direito à propriedade. O
+          que define sua quota é a forma de aquisição do bem — não quem está dormindo lá.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Casa financiada: como dividir sem ficar com as dívidas do ex?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Um imóvel financiado é uma dívida compartilhada que pode te manter presa ao seu ex por
+          décadas. A estratégia de sub-rogação e a divisão correta das parcelas pagas são as únicas chaves para cortar
+          essa corrente de forma justa e definitiva no cartório — sem destruir seu crédito no banco.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O divórcio no cartório tem o mesmo valor legal que o do juiz?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Sim. A escritura pública do cartório tem força de sentença judicial. É a mesma segurança
+          jurídica — sem a burocracia de anos esperando uma assinatura que nunca vem. O divórcio extrajudicial é
+          reconhecido em todo o território nacional e tem plena eficácia jurídica.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Investimentos em ações ou criptomoedas entram na partilha?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Sim — e o patrimônio digital é o novo "ponto cego" das separações. A estratégia técnica
+          garante que nenhum ativo invisível seja esquecido na partilha. Muitas mulheres deixam dinheiro na mesa por
+          ignorância técnica. Aqui, nenhum bem se perde.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo leva para estar solteira no papel?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Pelo divórcio extrajudicial no cartório, é — dependendo da documentação e da complexidade
+          patrimonial. Enquanto a Justiça comum conta em anos (2 a 5 anos é comum), aqui você conta em dias. O cartório
+          é o guichê expresso da sua liberdade.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="section-eyebrow">Conclusão Inevitável</div>
+    <h2>Se o sistema te trava, o cartório é a única porta que abre seu <em>futuro</em> esta semana.</h2>
+    <p>
+      Não decida sozinha algo que pode definir os próximos 30 anos da sua vida financeira.
+      O diagnóstico estratégico é gratuito e sem compromisso.
+    </p>
+    <div class="cta-group">
+      <a href="#" class="btn-primary-lg" onclick="openModal(); return false;">
+        <svg style="width:18px;height:18px;fill:var(--navy)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Quero meu diagnóstico gratuito
+      </a>
+      <button class="btn-outline-lg" onclick="openModal()">Tenho dúvidas primeiro</button>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <span class="trust-icon">⚡</span>
+      <div class="trust-text">
+        <strong>Resolução em 7 dias</strong>
+        Cartório — não fila judicial
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <div class="trust-text">
+        <strong>Sigilo Absoluto</strong>
+        Seus dados protegidos no tabelionato
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">💻</span>
+      <div class="trust-text">
+        <strong>100% Digital</strong>
+        Sem confrontos presenciais
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🏛</span>
+      <div class="trust-text">
+        <strong>Boutique Jurídica</strong>
+        Atendimento exclusivo — Pelotas/RS
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Dra. Karla <span>Ferreira</span></span>
+    <span class="footer-copy">© 2026 · Direito de Família · Pelotas/RS · OAB/RS</span>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-eyebrow">Diagnóstico Patrimonial Gratuito</div>
+      <h3>Proteja-se <em>antes do primeiro passo</em></h3>
+      <p class="modal-sub">
+        Preencha abaixo. Em até 24h entraremos em contato para o seu diagnóstico estratégico — sem compromisso e com
+        total sigilo.
+      </p>
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" placeholder="Como prefere ser chamada?" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(53) 9 ____-____" />
+      </div>
+      <div class="form-group">
+        <label>Principal dúvida/situação</label>
+        <select>
+          <option value="" disabled selected>Selecione o que mais te preocupa</option>
+          <option>Casa financiada — não sei como dividir</option>
+          <option>Medo de ser passada para trás nos bens</option>
+          <option>Quero me separar sem que Pelotas saiba</option>
+          <option>Minha vida parou — quero resolver rápido</option>
+          <option>Tenho investimentos e não sei como proteger</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <button class="form-submit">
+        <svg style="width:16px;height:16px;fill:var(--navy)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Quero meu diagnóstico gratuito
+      </button>
+      <p class="form-disclaimer">🔒 Seus dados são protegidos. Atendimento 100% confidencial.</p>
+    </div>
+  </div>
+
+  <script>
+    // Modal
+    function openModal() {
+      document.getElementById('modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // FAQ toggle
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
